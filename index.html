@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uzabase Bruno | Portfolio</title>
+<style>
+/* --- Color Variables --- */
+:root {
+  --bg-color: #0d0d0d;
+  --text-color: #eee;
+  --primary-color: #00ffea;
+  --accent-color: #0ff;
+  --card-bg: rgba(0,255,255,0.05);
+  --input-bg: #1f1f1f;
+  --input-border: #00ffea;
+}
+
+body.light {
+  --bg-color: #fff8e1;
+  --text-color: #5a3e1b;
+  --primary-color: #ffb300;
+  --accent-color: #ffd54f;
+  --card-bg: rgba(255,179,0,0.05);
+  --input-bg: #fff3d6;
+  --input-border: #ffb300;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Poppins',sans-serif;background:var(--bg-color);color:var(--text-color);overflow-x:hidden;text-align:center;padding-top:50px;position:relative;transition:all 0.5s ease;}
+
+/* --- Particle Background --- */
+.particle{
+  position:absolute;
+  width:4px;
+  height:4px;
+  background:var(--primary-color);
+  border-radius:50%;
+  animation:move 15s linear infinite;
+}
+@keyframes move{
+  0%{transform:translateY(0) translateX(0);}
+  100%{transform:translateY(-800px) translateX(800px);}
+}
+
+/* --- Hero Card --- */
+.hero-card{
+  width:80%; max-width:600px; margin:50px auto 30px auto; padding:40px; background:var(--card-bg); border:2px solid var(--primary-color); border-radius:20px; backdrop-filter:blur(10px); animation:float 3s ease-in-out infinite alternate;
+}
+.hero-card h1{font-size:3rem; background:linear-gradient(90deg,var(--primary-color),var(--accent-color)); -webkit-background-clip:text; color:transparent; margin-bottom:10px;}
+.hero-card p{color:var(--text-color);margin-bottom:20px;}
+@keyframes float{0%{transform:translateY(0);}100%{transform:translateY(-15px);}}
+
+/* --- Skills Orbit --- */
+.skills-orbit{display:flex;justify-content:center;flex-wrap:wrap;gap:15px;margin-bottom:30px;}
+.skills-orbit span{padding:8px 15px;border-radius:50px;border:1px solid var(--primary-color);color:var(--primary-color);transition:transform 0.3s,box-shadow 0.3s;}
+.skills-orbit span:hover{transform:scale(1.2);box-shadow:0 0 10px var(--primary-color);}
+.skills-desc{max-width:600px;margin:0 auto 50px auto;color:#aaa;line-height:1.5;}
+
+/* --- About Section --- */
+.about-section{padding:50px 10%;max-width:800px;margin:0 auto;text-align:left;}
+.about-section h2{font-size:2rem;margin-bottom:20px;background:linear-gradient(90deg,var(--primary-color),var(--accent-color));-webkit-background-clip:text;color:transparent;text-align:center;}
+.about-section p{margin-bottom:15px;color:var(--text-color);}
+
+/* --- Projects Section --- */
+.projects-section{padding:50px 10%;}
+.projects-section h2{font-size:2rem;margin-bottom:30px;background:linear-gradient(90deg,var(--primary-color),var(--accent-color));-webkit-background-clip:text;color:transparent;}
+.projects-container{display:flex;flex-wrap:wrap;gap:20px;justify-content:center;}
+.project-card{width:280px;padding:25px;background:var(--card-bg);border:1px solid var(--primary-color);border-radius:15px;transition:transform 0.3s,box-shadow 0.3s;text-align:left;}
+.project-card:hover{transform:translateY(-10px);box-shadow:0 0 20px var(--primary-color);}
+.project-card h3{margin-bottom:10px;color:var(--accent-color);}
+.project-card p{color:var(--text-color);font-size:0.9rem;margin-bottom:10px;}
+.project-card .tech-stack{display:flex;flex-wrap:wrap;gap:5px;}
+.project-card .tech-stack span{padding:3px 8px;border-radius:12px;background:var(--accent-color);color:var(--bg-color);font-size:0.8rem;}
+
+/* --- Explore GitHub Button --- */
+.explore-btn{
+  padding:10px 20px;
+  border-radius:8px;
+  border:1px solid var(--primary-color);
+  background:var(--card-bg);
+  color:var(--primary-color);
+  text-decoration:none;
+  font-weight:bold;
+  transition:0.3s;
+}
+.explore-btn:hover{
+  background:var(--primary-color);
+  color:var(--bg-color);
+  box-shadow:0 0 10px var(--primary-color);
+}
+
+/* --- Contact Section --- */
+.contact-section{padding:50px 10%;max-width:600px;margin:0 auto;text-align:center;}
+.contact-section h2{font-size:2rem;margin-bottom:30px;background:linear-gradient(90deg,var(--primary-color),var(--accent-color));-webkit-background-clip:text;color:transparent;}
+.contact-form input,.contact-form textarea{width:100%;padding:12px;margin-bottom:15px;border-radius:5px;border:1px solid var(--input-border);background:var(--input-bg);color:var(--text-color);}
+.contact-form input::placeholder,.contact-form textarea::placeholder{color:#888;}
+.contact-form button{width:100%;padding:12px;border:none;border-radius:5px;background:var(--primary-color);color:var(--bg-color);font-weight:bold;cursor:pointer;transition:0.3s;}
+.contact-form button:hover{background:var(--accent-color);}
+
+/* --- Dark/Light Toggle Button --- */
+.toggle-btn{position:fixed;top:20px;right:20px;padding:10px 15px;border:none;border-radius:8px;background:var(--primary-color);color:var(--bg-color);cursor:pointer;transition:0.3s;font-weight:bold;}
+.toggle-btn:hover{background:var(--accent-color);}
+
+/* --- Responsive --- */
+@media(max-width:768px){
+  .hero-card{width:90%;}
+  .projects-container{flex-direction:column;align-items:center;}
+}
+</style>
+</head>
+<body>
+
+<!-- Toggle Button -->
+<button class="toggle-btn" id="modeToggle">Desert Mode</button>
+
+<!-- Particles -->
+<script>
+for(let i=0;i<60;i++){
+  let p=document.createElement('div');
+  p.className='particle';
+  p.style.left=Math.random()*window.innerWidth+'px';
+  p.style.top=Math.random()*window.innerHeight+'px';
+  p.style.width=Math.random()*3+2+'px';
+  p.style.height=p.style.width;
+  p.style.opacity=Math.random();
+  p.style.animationDuration=(Math.random()*10+5)+'s';
+  document.body.appendChild(p);
+}
+</script>
+
+<!-- Hero Section -->
+<div class="hero-card">
+  <h1>Uzabase Bruno</h1>
+  <p>Student | Developer | Cybersecurity Enthusiast</p>
+  <div class="skills-orbit">
+    <span>Python</span>
+    <span>Linux</span>
+    <span>Reverse Eng</span>
+    <span>Web Dev</span>
+  </div>
+  <div class="skills-desc">
+    Passionate about backend development, cybersecurity, and solving challenges like picoCTF. I love learning new tech and pushing my skills forward.
+  </div>
+</div>
+
+<!-- About Section -->
+<section class="about-section">
+  <h2>About Me</h2>
+  <p>Hello! I'm Uzabase Bruno, a student studying Math, Physics, and Computer Science.</p>
+  <p><strong>Location:</strong> Northern Province (Living), Kigali City (Studying)</p>
+  <p><strong>Focus:</strong> Backend Development & Cybersecurity</p>
+  <p><strong>CTF Participation:</strong> picoCTF, Rwanda Informatics</p>
+</section>
+
+<!-- Projects Section -->
+<section class="projects-section">
+  <h2>Projects</h2>
+  <!-- Explore GitHub Button -->
+  <div style="text-align:center;margin-bottom:20px;">
+    <a class="explore-btn" href="https://github.com/U-Bruno293" target="_blank">Explore More on GitHub</a>
+  </div>
+  <div class="projects-container">
+    <div class="project-card">
+      <h3>HealthWise App</h3>
+      <p>A health app showing nearest hospitals and best routes for quick access.</p>
+      <div class="tech-stack">
+        <span>Python</span><span>Flask</span><span>HTML/CSS</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <h3>File Encryptor</h3>
+      <p>Secure AES-256 file encryption tool with password protection and CLI/GUI options.</p>
+      <div class="tech-stack">
+        <span>Python</span><span>Cryptography</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <h3>Other Projects</h3>
+      <p>Various coding and cybersecurity projects showcasing problem-solving skills.</p>
+      <div class="tech-stack">
+        <span>Python</span><span>Linux</span><span>JavaScript</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section class="contact-section">
+  <h2>Contact Me</h2>
+  <form class="contact-form">
+    <input type="text" name="name" placeholder="Your Name" required>
+    <input type="email" name="email" placeholder="Your Email" required>
+    <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+</section>
+
+<!-- JS for Toggle -->
+<script>
+const toggleBtn = document.getElementById('modeToggle');
+toggleBtn.addEventListener('click', () => {
+  document.body.classList.toggle('light');
+  if(document.body.classList.contains('light')){
+    toggleBtn.textContent = 'Dark Mode';
+  } else {
+    toggleBtn.textContent = 'Desert Mode';
+  }
+});
+</script>
+
+</body>
+</html>
